@@ -1546,22 +1546,48 @@ window.G5 = (function () {
   }
 
 
+  function courtTermePoints(res, n) {
+    if (!res || !res.S) return;
+    const old = res.svg.querySelector('g.ct-points'); if (old) old.remove();
+    const g = CH.el('g', { class: 'ct-points' }, res.svg), S = res.S, CMR = R.credit_m3;
+
+    [[CMR.m3_max_recent_mois, 'm3'], [R.ipch.pic_total_mois, 'pi'], [CMR.m3_min_recent_mois, 'm3']].slice(0, n + 1).forEach(([mo, tete]) => {
+      const x = S.X(xm(mo)), m3 = CMD.m3[CMD.mois.indexOf(mo)], pi = IPD.total[IPD.mois.indexOf(mo)];
+      if (m3 == null || pi == null) return;
+      CH.el('line', { x1: x, x2: x, y1: S.Y(m3), y2: S.Y(pi), stroke: '#6F7A85', 'stroke-width': 1.6, 'stroke-dasharray': '4 5' }, g);
+      [[m3, NOM, tete === 'm3'], [pi, RED, tete === 'pi']].forEach(([v, c, lab]) => {
+        CH.el('circle', { cx: x, cy: S.Y(v), r: 9, fill: c, stroke: '#fff', 'stroke-width': 3 }, g);
+        if (!lab) return;
+        const t = CH.el('text', v < 0 ? { x: x + 16, y: S.Y(v) + 8, 'text-anchor': 'start' } : { x, y: S.Y(v) - 18, 'text-anchor': 'middle' }, g);
+        t.setAttribute('class', 'ch-val'); t.setAttribute('fill', c); t.textContent = fmt(v, 1);
+      });
+    });
+    halo(res.svg, 'g.ct-points text');
+  }
+
+
 
   function composantes(box, o) {
     const [h1, h2] = o.heights || [250, 350];
     const [top, bot] = panels(box, [h1, h2]);
     const from = '2019-01', i0 = IPD.mois.indexOf(from), XS = IPX.slice(i0), sl = a => a.slice(i0);
     const xo = { min: 2019, max: XS[XS.length - 1] + 0.1, ticks: [2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026], hoverFormat: moisX };
-    CH.line(top, { height: h1, animate: o.animate, duration: 2, legend: false, hover: !o.big, x: Object.assign({}, xo, { ticks: [] }), margin: { b: 14, t: 52 },
+    const optTop = { height: h1, animate: o.animate, duration: 2, legend: false, hover: !o.big, x: Object.assign({}, xo, { ticks: [] }), margin: { b: 14, t: 52 },
       y: { min: -20, max: 50, ticks: [-20, 0, 20, 40] }, yTitle: 'Énergie, variation sur un an, %',
       series: [{ name: 'Énergie', color: AMB, data: XS.map((x, j) => [x, sl(IPD.energie)[j]]), width: 3, format: v => fmt(v, 1) }],
       markers: [{ x: xm(R.ipch.pic_energie_mois), y: R.ipch.pic_energie, color: AMB, label: fmt(R.ipch.pic_energie, 1), dy: -12 },
-                { x: XS[XS.length - 1], y: R.ipch.ea.energie, color: AMB, label: fmt(R.ipch.ea.energie, 1), anchor: 'end', dx: -12, dy: -12 }] });
-    const res = CH.line(bot, { height: h2, animate: o.animate, duration: 2, stagger: 0.2, hover: !o.big, x: xo,
+                { x: XS[XS.length - 1], y: R.ipch.ea.energie, color: AMB, label: fmt(R.ipch.ea.energie, 1), anchor: 'end', dx: -12, dy: -12 }] };
+    const optBot = { height: h2, animate: o.animate, duration: 2, stagger: 0.2, hover: !o.big, x: xo,
       y: { min: -1, max: 11, ticks: [0, 2, 4, 6, 8, 10] }, yTitle: 'Ensemble et hors énergie et alimentation, %',
       series: [{ name: 'Ensemble', color: RED, data: XS.map((x, j) => [x, sl(IPD.total)[j]]), endLabel: 'ensemble', width: 3.2, format: v => fmt(v, 1) },
                { name: 'Sous-jacente', color: INK, data: XS.map((x, j) => [x, sl(IPD.sous_jacente)[j]]), endLabel: 'sous-jacente', width: 3.2, format: v => fmt(v, 1) }],
-      ends: true });
+      ends: true };
+
+    let rt = CH.line(top, optTop), res = CH.line(bot, optBot);
+    const l = Math.max(rt.m.l, res.m.l), r = Math.max(rt.m.r, res.m.r);
+    const aligner = opt => Object.assign({}, opt, { margin: Object.assign({}, opt.margin || {}, { l, r }) });
+    if (rt.m.l !== l || rt.m.r !== r) rt = CH.line(top, aligner(optTop));
+    if (res.m.l !== l || res.m.r !== r) res = CH.line(bot, aligner(optBot));
     [top, bot].forEach(b => { const s = b.querySelector('svg'); if (s) halo(s, 'text.ch-val,text.ch-lab'); });
     cible(res, xo.max);
     return res;
@@ -1715,16 +1741,32 @@ window.G5 = (function () {
   }
 
   const SPD = D.spf, SPX = SPD.trimestres.map(q => +q.slice(0, 4) + (+q.slice(-1) - 0.5) / 4);
+  const PRESIDENTS_BCE = [['Duisenberg', '1998-2003', 1999, 2003 + 10 / 12], ['Trichet', '2003-2011', 2003 + 10 / 12, 2011 + 10 / 12],
+                          ['Draghi', '2011-2019', 2011 + 10 / 12, 2019 + 10 / 12], ['Lagarde', 'depuis 2019', 2019 + 10 / 12, null]];
+  function presidentsBce(res, xMax, o) {
+    if (!res || !res.S) return;
+    const big = o && o.big, X = res.S.X, t = res.m.t;
+    CH.txt(res.svg, X(xMax), t - 34, 'Mandats des présidents de la BCE', 'ch-lab', { 'text-anchor': 'end', fill: '#5F707D', style: `font-size:${big ? 18 : 13}px;font-style:italic` });
+    PRESIDENTS_BCE.forEach(([nom, ans, a, b]) => {
+      const xc = (X(a) + X(b || xMax)) / 2, place = X(b || xMax) - X(a) - 12, fs = big ? 18 : 14;
+      const e = CH.txt(res.svg, xc, t + (big ? 24 : 18), nom, 'ch-lab', { 'text-anchor': 'middle', fill: '#001F5F', style: `font-size:${fs}px;font-weight:700` });
+      const w = e.getComputedTextLength ? e.getComputedTextLength() : 0;
+      if (w > place && place > 0) e.style.fontSize = (fs * place / w).toFixed(1) + 'px';
+      CH.txt(res.svg, xc, t + (big ? 46 : 34), ans, 'ch-lab', { 'text-anchor': 'middle', fill: '#5F707D', style: `font-size:${big ? 16 : 12}px` });
+    });
+  }
   function ancrage(box, o) {
     const res = CH.line(box, {
       height: o.height, animate: o.animate, duration: 2.2, stagger: 0.3, hover: !o.big,
       x: { min: 1999, max: IPX[IPX.length - 1] + 0.1, ticks: [2000, 2005, 2010, 2015, 2020, 2026], hoverFormat: moisX },
-      y: { min: -1, max: 11, ticks: [0, 2, 4, 6, 8, 10] },
+      y: { min: -1, max: 13, ticks: [0, 2, 4, 6, 8, 10] },
       yTitle: 'Zone euro, %',
+      bands: PRESIDENTS_BCE.map(([, , a, b], k) => ({ x0: a, x1: b || IPX[IPX.length - 1] + 0.1, color: k % 2 ? '#E6EBF2' : '#F5F6F8' })),
       series: [{ name: 'Inflation sur un an', color: RED, data: IPX.map((x, j) => [x, IPD.total[j]]), endLabel: 'inflation', width: 2.8, format: v => fmt(v, 1) },
                { name: 'Anticipée dans cinq ans', color: INK, data: SPX.map((x, j) => [x, SPD.long_terme[j]]), endLabel: 'anticipée à 5 ans', width: 3.6, format: v => fmt(v, 2) }]
     });
     cible(res, IPX[IPX.length - 1] + 0.1);
+    presidentsBce(res, IPX[IPX.length - 1] + 0.1, o);
     return res;
   }
 
@@ -1742,6 +1784,27 @@ window.G5 = (function () {
     });
     if (res && res.svg) halo(res.svg, 'text.ch-lab');
     return res;
+  }
+
+
+  const TMD = D.taux_marche, TM_CLES = [[null, INK], ['euribor_3m', '#0F7C80'], ['oat_10a', '#001F5F'],
+    ['credit_entreprises_fr', '#2E7D5B'], ['credit_habitat_fr', '#A16207'], ['depots_terme_fr', '#C2417A']];
+  function tauxMarche(boxes, o) {
+    const fin = xd(TD.jusqu_au) + 0.05, depot = escalier(TD.dfr, '2019-10-01', TD.jusqu_au);
+    const serie = cle => cle ? TMD.series[cle].mois.map((m, j) => [xm(m), TMD.series[cle].valeurs[j]]) : EX_.map((x, j) => [x, TD.estr[j]]);
+    return boxes.map((box, k) => {
+      const [cle, couleur] = TM_CLES[k];
+      const res = CH.line(box, {
+        height: o.height, animate: o.animate, duration: 1.8, stagger: 0.25, hover: !o.big, legend: false,
+        x: { min: 2019.75, max: fin, ticks: [2020, 2022, 2024, 2026], hoverFormat: moisX },
+        y: { min: -1, max: 5, ticks: [0, 2, 4], format: v => fmt(v, 0) },
+        margin: { l: 44, r: 78, t: 26 },
+        series: [{ name: 'Taux de dépôt de la BCE', color: PRUNE, data: depot, endLabel: 'dépôt', width: 2.6, format: v => fmt(v, 2) },
+                 { name: 'Taux du marché', color: couleur, data: serie(cle), width: 3.4, format: v => fmt(v, 2) }]
+      });
+      if (res && res.svg) halo(res.svg, 'text.ch-lab');
+      return res;
+    });
   }
 
   const CFD = D.credit_fr, CFX = CFD.mois.map(xm);
@@ -1789,9 +1852,9 @@ window.G5 = (function () {
   }
 
   return { COL, MOIS, halo, xm, xd, moisX, sgn, escalier, tauxAu, panels,
-    nuage, brent, m3bars, eurosys, creditM3, reserves, qe, courtTerme, composantes,
+    nuage, brent, m3bars, eurosys, creditM3, reserves, qe, courtTerme, courtTermePoints, composantes,
     OG_X, OG_Y, ogdgEtat, relance, reponseChoc, chocsFrance, BANDES,
-    phillips, phillips60, phillips70, spirale, tentation, ancrage, corridor, transmission, tauxReel, taylor };
+    phillips, phillips60, phillips70, spirale, tentation, ancrage, corridor, transmission, tauxReel, taylor, tauxMarche };
 })();
 (function () {
   'use strict';
@@ -1864,7 +1927,21 @@ window.G5 = (function () {
 
 
   onEnter('long-terme', a => { const b = zoom('pj-lt'); G.nuage(b, big(b, a, { labels: true })); });
-  onEnter('court-terme', a => { const b = zoom('pj-ct'); G.courtTerme(b, big(b, a)); });
+
+  (function () {
+    let res = null, cur = null, timer = null;
+    const points = n => { clearTimeout(timer); timer = null; G.courtTermePoints(res, n); };
+    Deck.on('court-terme', {
+      enter(el, ctx) {
+        const b = zoom('pj-ct'), a = anim(ctx);
+        cur = ctx.reading || ctx.print ? 2 : Math.min(ctx.step || 0, 2);
+        res = G.courtTerme(b, big(b, a));
+        clearTimeout(timer);
+        if (a) { const n = cur; timer = setTimeout(() => points(n), 2600); } else points(cur);
+      },
+      step(el, n, o) { n = Math.min(n, 2); if (o && o.jump && n === cur) return; cur = n; if (res) points(n); }
+    });
+  })();
 
 
   onEnter('composantes', a => { const b = zoom('pj-comp'), h = b.clientHeight; G.composantes(b, { heights: [Math.round(0.41 * h), h - Math.round(0.41 * h)], animate: a, big: true }); });
@@ -1923,6 +2000,7 @@ window.G5 = (function () {
 
 
   onEnter('corridor', a => { const b = zoom('pj-cor'); G.corridor(b, big(b, a)); });
+  onEnter('estr', a => { const bs = [0, 1, 2, 3, 4, 5].map(k => zoom('pj-tm-' + k)); G.tauxMarche(bs, big(bs[0], a)); });
   onEnter('transmission', a => { const b = zoom('pj-tr'), h = b.clientHeight; G.transmission(b, { heights: [Math.round(h / 2), h - Math.round(h / 2)], animate: a, big: true }); });
   onEnter('taux-reel', a => { const b = zoom('pj-tre'); G.tauxReel(b, big(b, a)); });
   const TY = R.taylor, TYK = ['2019', '2022', 'sept2026'];

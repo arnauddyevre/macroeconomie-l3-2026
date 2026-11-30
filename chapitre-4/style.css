@@ -1049,6 +1049,69 @@ table.pj-tours tr.pj-tours-total td{font-weight:700;border-top:2px solid #000}
   pointer-events:none;z-index:2;
 }
 
+#vitesse-2020 .vit-ecran{gap:30px}
+#vitesse-2020 .vit-grille{display:grid;grid-template-columns:150px repeat(4,1fr);gap:16px 26px;align-items:center}
+#vitesse-2020 .vit-col{font:650 25px/1.25 var(--sans);color:#536078}
+#vitesse-2020 .vit-an{font:600 56px/1 var(--serif);color:#001F5F}
+#vitesse-2020 .p-kpi{padding:12px 26px}
+#vitesse-2020 .p-kpi .v{font-size:64px}
+#vitesse-2020 .vit-lecture{grid-column:2 / -1;font-size:31px;margin:0 0 12px}
+
+#og-contexte .og-puces{margin:0;padding-left:1.1em;font-size:31px;line-height:1.36;max-width:1640px}
+#og-contexte .og-puces li{margin:0 0 16px}
+#og-contexte .og-croix .callout{font-size:27px;line-height:1.36;padding:16px 26px}
+#og-contexte .og-puces b{color:#001F5F}
+
+#eq-fiche .eq-approx{max-width:1280px;margin:0 auto;width:100%}
+#eq-fiche .eq-approx .callout{font-size:26px;line-height:1.38}
+
+#hyperinflations .hyp-grille{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;align-items:start}
+#hyperinflations .hyp-fig{margin:0;display:flex;flex-direction:column;gap:16px}
+#hyperinflations .hyp-img{height:430px;display:flex;align-items:center;justify-content:center}
+#hyperinflations .hyp-img img{max-width:100%;max-height:100%;display:block;border-radius:4px}
+#hyperinflations figcaption{display:flex;flex-direction:column;gap:8px}
+#hyperinflations figcaption b{font:600 30px/1.2 var(--serif);color:#001F5F}
+#hyperinflations figcaption span{font-size:24px;line-height:1.36}
+#hyperinflations figcaption small{font-size:16px;line-height:1.3;color:#536078}
+
+#chocs-france .cf-liste{display:flex;flex-direction:column;gap:4px;font-size:26px;line-height:1.3}
+#chocs-france .cf-type{display:flex;align-items:center;gap:12px;font-weight:600;color:#001F5F;margin-top:12px}
+#chocs-france .cf-type:first-child{margin-top:0}
+#chocs-france .cf-type i{width:36px;height:22px;border-radius:4px;display:inline-block;flex:0 0 auto}
+#chocs-france .cf-ep{padding-left:48px;display:flex}
+#chocs-france .cf-ep b{flex:0 0 66px;color:#5F707D}
+#chocs-france .cf-2022{font-size:29px;line-height:1.35}
+
+#diag-1970 .d70-puces{margin:0;padding-left:1.1em;font-size:31px;line-height:1.38;flex:1 1 0}
+#diag-1970 .d70-puces li{margin:0 0 24px}
+#diag-1970 .d70-photos{flex:0 0 auto;display:flex;gap:24px;align-items:flex-start}
+#diag-1970 .d70-photos figure{margin:0;width:300px;display:flex;flex-direction:column;gap:10px}
+#diag-1970 .d70-photos img{width:100%;height:390px;object-fit:cover;object-position:top;border-radius:6px;display:block}
+#diag-1970 .d70-photos figcaption{font-size:21px;line-height:1.3}
+#diag-1970 .d70-photos figcaption b{color:#001F5F}
+#diag-1970 .d70-photos small{display:block;font-size:15px;line-height:1.3;color:#536078;margin-top:4px}
+
+#tentation .tent-titre{font:600 30px/1.2 var(--serif);color:#001F5F;margin:0 0 14px}
+
+#mandat .mandat-climat{margin-top:18px}
+#mandat .mandat-climat .callout{font-size:27px;line-height:1.36}
+
+#corridor .cor-liste{margin:22px 0 0;padding-left:1.1em;font-size:28px;line-height:1.36}
+#corridor .cor-liste li{margin:0 0 16px}
+
+#estr .tm-ecran{display:flex;flex-direction:column;gap:12px;height:100%}
+#estr .tm-sous{font-size:22px;line-height:1.3;color:#5F707D;margin:0}
+#estr .tm-grille{display:grid;grid-template-columns:repeat(3,1fr);gap:0 40px}
+#estr .tm-panneau h3{font:700 24px/1.2 var(--serif);margin:0 0 2px}
+#estr .tm-graph{width:100%;height:214px}
+#estr .def{padding:12px 24px 14px}
+#estr .def-label{display:inline-block;font-size:18px;margin:0 16px 0 0;vertical-align:baseline}
+#estr .def-term{display:inline-block;font-size:32px;margin:0}
+#estr .def-text{font-size:22px;line-height:1.3;margin-top:2px}
+#estr .tm-panneau h3{margin-bottom:6px}
+
+#taylor-fiche .taylor-intro{margin:0 0 34px}
+
 
 body.proj .slide.exercise,
 body.reading .slide.exercise,
