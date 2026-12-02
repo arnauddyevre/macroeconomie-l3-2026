@@ -1,0 +1,110 @@
+/* Chapitre 5, 2 décembre 2026. Charte du cours ; données et moteur natifs d'Antonin. */
+:root{--paper:#fff;--paper-2:#f4f5f7;--stone:#f1f3f6;--ink:#000;--ink-2:#000;--muted:#536078;--blue:#001F5F;--blue-d:#001F5F;--blue-w:#f0f3f8;--red:#B45309;--red-d:#8a3e07;--amber:#B45309;--amber-d:#8a3e07;--teal:#2E7D5B;--teal-d:#245A43;--teal-w:#f0f3f8;--prune:#6B3FA0;--sans:Palatino,"Palatino Linotype","Book Antiqua","TeX Gyre Pagella",serif;--serif:var(--sans)}
+body,body.proj,body.proj .slide{background-color:#fff}
+svg text{font-family:var(--serif)!important}
+body.proj .slide h1,.def-term,.pj-card .h{color:#001F5F}
+.kicker{display:none!important}
+.def,.callout,.warn,.pj-card,.p-kpi,.fiche,.card{box-shadow:none;border-left-width:1px}
+.def{background:#F0F3F8}.def .def-label,.def .def-term{color:#001F5F}
+.callout,.warn{background:#FFF3E6;border-color:#E6D2BF}.callout .lbl,.warn .lbl{color:#B45309}
+.rev-cover{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:80px;gap:25px}
+.rev-cover .cover-course{font-size:27px;color:#B45309;margin:0 0 70px}
+.rev-cover h1{font-size:72px!important;line-height:1.15!important;font-weight:400!important;max-width:1300px;margin:0!important;color:#001F5F!important}
+.rev-cover .cover-sub{font-size:32px;color:#536078;margin:10px 0 80px}
+.rev-cover p{font-size:30px;margin:0}.rev-cover .cover-term{font-size:25px;color:#536078}
+.slide.section-open{background:#001F5F!important;color:#fff!important}
+.slide.section-open .slide-head{visibility:hidden}.slide.section-open .slide-head h1{white-space:nowrap;overflow:hidden}
+.ia-plan{height:100%;display:flex;flex-direction:column;justify-content:center;gap:42px;width:100%}
+.ia-plan-row{display:grid;grid-template-columns:65px 1fr;gap:28px;align-items:baseline;color:#001F5F;font-size:38px;line-height:1.25}
+.ia-plan-row .num{font-size:58px;font-weight:400;color:#B45309}
+.section-open .ia-plan-row,.section-open .ia-plan-row *{color:#8f9bb3!important}
+.section-open .ia-plan-row.current,.section-open .ia-plan-row.current *{color:#fff!important}
+.ia-two{display:grid;grid-template-columns:1fr 1fr;gap:34px;width:100%}
+.ia-three{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;width:100%}
+.ia-card{border:1px solid #D9DDE3;border-radius:12px;padding:27px 30px;background:#F7F9FC}
+.ia-card h2{font-size:30px;font-weight:600;line-height:1.2;color:#001F5F;margin:0 0 16px}
+.ia-card p{font-size:28px;line-height:1.33;margin:12px 0 0}
+.ia-card .ia-value{font-size:68px;line-height:1.05;color:#B45309;margin:14px 0}
+.ia-small{font-size:23px!important;line-height:1.35!important;color:#536078}
+.ia-note{background:#FFF3E6;border-radius:10px;padding:20px 26px;font-size:28px;line-height:1.32;width:100%;box-sizing:border-box}
+.ia-note b{color:#B45309}
+.ia-stack{display:flex;flex-direction:column;justify-content:center;gap:28px;width:100%;height:100%}
+.ia-chain{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.ia-chain .ia-card{position:relative;padding:23px}
+.ia-chain .ia-card:not(:last-child)::after{content:'→';position:absolute;right:-21px;top:50%;font-size:32px;color:#B45309;z-index:2}
+.ia-chain h2{font-size:29px}.ia-chain p{font-size:26px}
+.ia-timing{font-size:22px;color:#536078;margin:0}
+#modele .p-sub{font-size:27px}#modele-scen .p-col{gap:18px!important}
+#modele-scen .ia-note{font-size:25px;padding:14px 24px}
+#premiers-effets .ia-card{padding:22px 24px}#premiers-effets .ia-card p{font-size:26px}
+#premiers-effets .ia-value{font-size:58px}
+#lectures .ia-card p{font-size:25px}
+#formules-2 .fiche-f{font-size:29px}
+.prov-scen{background:#F3EFF8;color:#4B2C70}
+body.reading .slide.section-open{background:#001F5F!important}
+@media print{.slide.section-open{background:#001F5F!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
+#modele .slide-body,#hulten-formule .slide-body{display:flex;flex-direction:column;justify-content:center;gap:22px}
+.ia-model{display:flex;flex-direction:column;justify-content:center;gap:24px}
+
+#modele-scen .callout{font-size:28px;line-height:1.3;padding:16px 24px}
+#modele-scen .ia-model-params{font-size:24px;line-height:1.3;margin:16px 0 0;color:#536078}
+#ia-assistance .ch-bar{cursor:pointer}#ia-assistance .ch-tip{font-size:22px;white-space:normal;width:290px;text-align:center}
+
+#taches-pont .pont-comptables{gap:54px}
+#taches-pont .p-col{gap:12px}
+#taches-pont .pont-depart{font-size:30px}
+#taches-pont .pont-depart p{margin:4px 0}
+#taches-pont .pont-legende{font-size:24px;line-height:1.28;color:var(--muted);margin:0}
+#taches-pont .pont-etapes{display:grid;gap:20px;align-content:center}
+#taches-pont .pont-etapes h2{color:var(--blue);font-size:31px;line-height:1.15;margin:0 0 7px}
+#taches-pont .pont-etapes p{font-size:26px;line-height:1.23;margin:4px 0}
+
+.derivation-metier{width:100%;height:100%;display:flex;flex-direction:column;justify-content:center;gap:25px}
+.derivation-ligne{display:grid;grid-template-columns:1.2fr 1fr;gap:70px;align-items:center}
+.derivation-ligne h2{color:var(--blue);font-size:33px;margin:0 0 8px}
+.derivation-ligne p{font-size:28px;line-height:1.3;margin:0}
+.derivation-equation,.derivation-produit{text-align:center;font-size:43px;line-height:1.2}
+.derivation-equation{background:var(--blue-w);color:var(--blue);border-radius:8px;padding:20px;font-weight:600}
+.derivation-produit{font-size:35px}
+.derivation-produit small{display:block;color:var(--muted);font-size:23px;margin-bottom:8px}
+.derivation-fraction{display:inline-flex;flex-direction:column;vertical-align:middle;font-size:.80em;line-height:1.13}
+.derivation-fraction span:first-child{border-bottom:2px solid currentColor;padding-bottom:3px}
+.derivation-fraction span:last-child{padding-top:3px}
+.derivation-exemple{margin:0;color:var(--muted);font-size:25px}
+
+.jevons{height:100%;display:flex;flex-direction:column;justify-content:center;gap:18px}
+.jevons-histoire{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,650px);align-items:center;gap:60px}
+.jevons-texte{font-size:36px;line-height:1.32;margin:0}
+.jevons-photos{display:grid;grid-template-columns:235px 1fr;align-items:start;gap:18px}
+.jevons-photos figure{margin:0}
+.jevons-photos img{display:block;width:100%;height:245px;object-fit:contain;object-position:left center}
+.jevons-photos figcaption{font-size:22px;line-height:1.22;margin-top:10px;color:var(--blue)}
+.jevons-photos small{display:block;font-size:17px;margin-top:4px;color:var(--muted)}
+.jevons-elasticite{margin:0;background:#FFF3E6;border-radius:10px;padding:20px 26px;font-size:30px;line-height:1.3}
+.jevons-elasticite b,.jevons-elasticite strong{color:var(--amber-d)}
+
+.ia-scenarios-imprimes { display: none; width: 100%; font-size: 30px; border-spacing: 20px; text-align: left }
+.ia-scenarios-imprimes th,.ia-scenarios-imprimes td { vertical-align: middle; padding: 12px }
+.ia-scenarios-imprimes thead { color: var(--blue); background: var(--blue-w) }
+.ia-scenarios-imprimes small { display: block; font-size: 24px; font-weight: normal }
+body.reading #modele-scen :is(#pj-ma-head, #pj-ma, #pj-ma-res) { display: none }
+body.reading .ia-scenarios-imprimes { display: table }
+@media print {
+  #modele-scen :is(#pj-ma-head, #pj-ma, #pj-ma-res) { display: none }
+  .ia-scenarios-imprimes { display: table }
+}
+
+#hulten-acemoglu .origine-couts { width: 100%; padding: 14px 20px; background: var(--blue-w); border-radius: 8px }
+#hulten-acemoglu .origine-couts p { margin: 0; font-size: 25px; line-height: 1.22 }
+#hulten-acemoglu .origine-couts p + p { margin-top: 12px }
+#hulten-acemoglu .origine-couts strong { color: var(--blue) }
+
+#ia-electrification h1 { font-size: 47px }
+#ia-electrification .usine-intro { margin: 0 0 20px; font-size: 35px; line-height: 1.18 }
+#ia-electrification .ateliers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 38px }
+#ia-electrification figure { margin: 0 }
+#ia-electrification h2 { margin: 0 0 12px; color: var(--blue); font-size: 31px; font-weight: normal; line-height: 1.2 }
+#ia-electrification img { display: block; width: 100%; height: 462px; object-fit: cover }
+#ia-electrification figcaption p { margin: 14px 0 6px; font-size: 28px; line-height: 1.2 }
+#ia-electrification figcaption a { display: block; width: fit-content; color: var(--muted); font-size: 18px; line-height: 1.2 }

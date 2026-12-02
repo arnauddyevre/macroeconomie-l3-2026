@@ -1,6 +1,6 @@
 # Macroéconomie L3 — HEC Paris, automne 2026
 
-Syllabus mis à jour le 25 novembre 2026 : monnaie en chapitre 4, IA et emploi en chapitre 5 ; progression indicative actualisée, dates et quiz conservés.
+Le syllabus du 2 décembre 2026 détaille le chapitre 5 sur les tâches, l’emploi et les gains de productivité liés à l’IA.
 
 Arnaud Dyèvre
 
@@ -14,11 +14,12 @@ Arnaud Dyèvre
 | 2. Croître à l’infini dans un monde fini ? Solow, comptabilité, PGF, ressources et IA | [Ouvrir](https://arnauddyevre.github.io/macroeconomie-l3-2026/chapitre-2/) | [Télécharger](https://arnauddyevre.github.io/macroeconomie-l3-2026/chapitre-2/cours.pdf) |
 | 3. L’austérité est-elle criminelle ? | [Ouvrir](https://arnauddyevre.github.io/macroeconomie-l3-2026/chapitre-3/) | [Télécharger](https://arnauddyevre.github.io/macroeconomie-l3-2026/chapitre-3/cours.pdf) |
 | 4. Peut-on imprimer de l’argent sans fabriquer d’inflation ? | [Ouvrir](https://arnauddyevre.github.io/macroeconomie-l3-2026/chapitre-4/) | [Télécharger](https://arnauddyevre.github.io/macroeconomie-l3-2026/chapitre-4/cours.pdf) |
+| 5. L’IA va-t-elle détruire tous les emplois ? | [Ouvrir](chapitre-5/) | [Télécharger](chapitre-5/cours.pdf) |
 | Exercice : D’où vient la croissance du niveau de vie ? | — | [Télécharger l’exercice sans corrigé](https://arnauddyevre.github.io/macroeconomie-l3-2026/chapitre-1/exercices/niveau_vie_exercice_etudiant.pdf) |
 
 Chapitre 2 mis à jour le 16 novembre 2026 : 77 diapositives, dont 59 dans le parcours principal et 18 en annexe. Il réunit le modèle de Solow, la comptabilité des écarts de niveau de vie, les déterminants de la PGF, les ressources naturelles et une section sur l’impact de l’IA sur la production et l’innovation. Les graphiques sont interactifs dans le HTML et complets dans le PDF.
 
-Les supports étudiants des chapitres 0 à 4 conservent les réponses et corrections des exercices de cours depuis la mise à jour du 18 novembre 2026. Les QCM proposent « Voir la réponse » ; le mode lecture et les PDF affichent les corrections. [Corrigé détaillé de l’exercice sur le niveau de vie](chapitre-1/exercices/niveau_vie_exercice_corrige.pdf). Les notes privées restent exclues.
+Les supports étudiants des chapitres 0 à 5 conservent les réponses et corrections des exercices de cours depuis la mise à jour du 18 novembre 2026. Les QCM proposent « Voir la réponse » ; le mode lecture et les PDF affichent les corrections. [Corrigé détaillé de l’exercice sur le niveau de vie](chapitre-1/exercices/niveau_vie_exercice_corrige.pdf). Les notes privées restent exclues.
 
 Chapitre 3 mis à jour le 26 novembre 2026 : 87 diapositives, budget public, dynamique de la dette, croix keynésienne, récession, solde structurel, coût de l’austérité, crise grecque et annexes. Le syllabus place ce chapitre avant la monnaie (chapitre 4), puis l’IA et l’emploi (chapitre 5).
 
