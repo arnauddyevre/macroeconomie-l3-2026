@@ -193,3 +193,12 @@ table.pj-tours tr.pj-tours-total td{font-weight:700;border-top:2px solid #000}
 #estr .tm-panneau h3{margin-bottom:6px}
 /* taylor-fiche (30 novembre 2026) : phrase d'introduction au-dessus de la fiche. */
 #taylor-fiche .taylor-intro{margin:0 0 34px}
+/* Point d’arrêt du cours 10, demandé par Arnaud le 30 novembre 2026 : même bandeau que celui du cours 9. */
+#taylor-fiche{overflow:hidden}
+#taylor-fiche::after{
+  content:"fin du cours 10";
+  position:absolute;top:95px;right:-90px;width:400px;padding:10px 0;
+  transform:rotate(45deg);background:#B45309;color:#fff;
+  font:700 26px/1.2 var(--serif);text-align:center;white-space:nowrap;
+  pointer-events:none;z-index:2;
+}

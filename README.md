@@ -1,6 +1,6 @@
 # Macroéconomie L3 — HEC Paris, automne 2026
 
-Le syllabus du 2 décembre 2026 détaille le chapitre 5 sur les tâches, l’emploi et les gains de productivité liés à l’IA.
+Le syllabus du 4 décembre 2026 précise la feuille de rappel autorisée à l’examen final : manuscrite, un recto de format A4 au plus. Il détaille aussi le chapitre 5 sur les tâches, l’emploi et les gains de productivité liés à l’IA.
 
 Arnaud Dyèvre
 
@@ -25,7 +25,7 @@ Chapitre 3 mis à jour le 26 novembre 2026 : 87 diapositives, budget public, dyn
 
 Chapitre 4 mis à jour le 30 novembre 2026 : 85 diapositives en six sections, de la définition de la monnaie à la politique monétaire de la BCE, avec la création monétaire par les banques, les hyperinflations, l’offre et la demande globales, la courbe de Phillips, six taux du marché face au taux de dépôt et les données d’octobre 2026.
 
-Le chapitre 1 comprend les courbes de croissance des revenus, les comparaisons climatiques, la conclusion et les neuf fiches de révision en annexe. Les infobulles précisent les transferts courants à l’étranger et la composition de l’autre capital intérieur. Les HTML et PDF indiquent les points d’arrêt des cours 1 à 9. Le cours 8 se termine à la [conclusion sur l’austérité](chapitre-3/#reponse) et le cours 9 aux [limites du multiplicateur monétaire](chapitre-4/#autres-limites).
+Le chapitre 1 comprend les courbes de croissance des revenus, les comparaisons climatiques, la conclusion et les neuf fiches de révision en annexe. Les infobulles précisent les transferts courants à l’étranger et la composition de l’autre capital intérieur. Les HTML et PDF indiquent les points d’arrêt des cours 1 à 10. Le cours 8 se termine à la [conclusion sur l’austérité](chapitre-3/#reponse), le cours 9 aux [limites du multiplicateur monétaire](chapitre-4/#autres-limites) et le cours 10 à la [règle de Taylor](chapitre-4/#taylor-fiche).
 
 ## Quiz
 
