@@ -29,11 +29,12 @@ Le chapitre 1 comprend les courbes de croissance des revenus, les comparaisons c
 
 ## Quiz
 
-Un sujet du quiz 1 sur le chapitre 1, à faire en quinze minutes sur papier, et son corrigé, ajoutés le 22 novembre 2026.
+Les sujets des quiz 1 et 2, à faire en quinze minutes sur papier, et leurs corrigés. Le quiz 1 porte sur le chapitre 1 et a été ajouté le 22 novembre 2026. Le quiz 2 porte sur les chapitres 1 à 3 et a été ajouté le 6 décembre 2026. Son sujet réunit les trois variantes de la question 7.
 
 | Quiz | Sujet (PDF) | Corrigé (PDF) |
 |---|---|---|
 | 1 | [Sujet](quiz/quiz-1-sujet.pdf) | [Corrigé](quiz/quiz-1-corrige.pdf) |
+| 2 | [Sujet](quiz/quiz-2-sujet.pdf) | [Corrigé](quiz/quiz-2-corrige.pdf) |
 
 ## TD de 2025
 
