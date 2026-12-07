@@ -15,6 +15,7 @@ Arnaud Dyèvre
 | 3. L’austérité est-elle criminelle ? | [Ouvrir](https://arnauddyevre.github.io/macroeconomie-l3-2026/chapitre-3/) | [Télécharger](https://arnauddyevre.github.io/macroeconomie-l3-2026/chapitre-3/cours.pdf) |
 | 4. Peut-on imprimer de l’argent sans fabriquer d’inflation ? | [Ouvrir](https://arnauddyevre.github.io/macroeconomie-l3-2026/chapitre-4/) | [Télécharger](https://arnauddyevre.github.io/macroeconomie-l3-2026/chapitre-4/cours.pdf) |
 | 5. L’IA va-t-elle détruire tous les emplois ? | [Ouvrir](chapitre-5/) | [Télécharger](chapitre-5/cours.pdf) |
+| Conseils pour l’examen | [Ouvrir](https://arnauddyevre.github.io/macroeconomie-l3-2026/conseils-examen/) | [Télécharger](https://arnauddyevre.github.io/macroeconomie-l3-2026/conseils-examen/cours.pdf) |
 | Exercice : D’où vient la croissance du niveau de vie ? | — | [Télécharger l’exercice sans corrigé](https://arnauddyevre.github.io/macroeconomie-l3-2026/chapitre-1/exercices/niveau_vie_exercice_etudiant.pdf) |
 
 Chapitre 2 mis à jour le 16 novembre 2026 : 77 diapositives, dont 59 dans le parcours principal et 18 en annexe. Il réunit le modèle de Solow, la comptabilité des écarts de niveau de vie, les déterminants de la PGF, les ressources naturelles et une section sur l’impact de l’IA sur la production et l’innovation. Les graphiques sont interactifs dans le HTML et complets dans le PDF.
